@@ -289,6 +289,82 @@ def between_bar_charts(avg_untrained_matrix, avg_trained_matrix, p_values):
 
     return
 
+def between_bar_charts2(avg_untrained_matrix, avg_trained_matrix, p_values):
+    """between_bar_charts takes in three 2D matrices: avg_untrained_matrix and avg_trained_matrix,
+       which include the avg angles (cols) for each condition (rows), as well as p_values, which
+       includes the corresponding p-values for the t-tests between these matrices. This function 
+       creates three bar charts (one for each weight condition) comparing any signficant angles 
+       for the trained & untrained participants.
+    """
+    #determine size 
+    rows = len(avg_untrained_matrix) # each condition
+    cols = len(avg_untrained_matrix[0]) # each angle type
+
+    #define angles
+    angles = ["Hip\nflexion\n(r)", "Hip\nflexion\n(l)", "Hip\nadduction\n(r)", 
+              "Hip\nadduction\n(l)", "Hip\nrotation\n(r)", "Hip\nrotation\n(l)",
+              "Knee\nangle\n(r)", "Knee\nangle\n(l)", "Trunk\nextension"]
+
+    untrained_uw = avg_untrained_matrix[0]
+    untrained_10p = avg_untrained_matrix[1]
+    untrained_25p = avg_untrained_matrix[2]
+    trained_uw = avg_trained_matrix[0]
+    trained_10p = avg_trained_matrix[1]
+    trained_25p = avg_trained_matrix[2]
+    
+    #make bar chart for unweighted condition
+    df_uw = pd.DataFrame({
+            'Untrained': untrained_uw,
+            'Trained': trained_uw
+            }, index=angles)
+    #groups columns side-by-side per index row
+    ax_uw = df_uw.plot(kind='bar', width=0.8, rot=0)
+    ax_uw.set_ylabel('Angle (degrees)')
+    ax_uw.set_title('Trained vs. Untrained Angles for Unweighted Condition')
+    ax_uw.margins(y=0.15)
+
+    plt.tight_layout()
+    print(f"Saving: between_chart_unweighted.png")
+    ax_uw.figure.savefig("between_chart_unweighted.png", dpi=300, bbox_inches="tight")
+    plt.show()
+    plt.close(ax_uw.figure)
+
+    #make bar chart for 10% condition
+    df_10p = pd.DataFrame({
+                'Untrained': untrained_10p,
+                'Trained': trained_10p
+                }, index=angles)
+    #groups columns side-by-side per index row
+    ax_10p = df_10p.plot(kind='bar', width=0.8, rot=0)
+    ax_10p.set_ylabel('Angle (degrees)')
+    ax_10p.set_title('Trained vs. Untrained Angles for 10% Loading Condition')
+    ax_10p.margins(y=0.15)
+    
+    plt.tight_layout()
+    print(f"Saving: between_chart_weighted_10p.png")
+    ax_10p.figure.savefig("between_chart_weighted_10p.png", dpi=300, bbox_inches="tight")
+    plt.show()
+    plt.close(ax_10p.figure)
+
+    #make bar chart for 25% condition
+    df_25p = pd.DataFrame({
+                'Untrained': untrained_25p,
+                'Trained': trained_25p
+                }, index=angles)
+    #groups columns side-by-side per index row
+    ax_25p = df_25p.plot(kind='bar', width=0.8, rot=0)
+    ax_25p.set_ylabel('Angle (degrees)')
+    ax_25p.set_title('Trained vs. Untrained Angles for 25% Loading Condition')
+    ax_25p.margins(y=0.15)
+
+    plt.tight_layout()
+    print(f"Saving: between_chart_weighted_25p.png")
+    ax_25p.figure.savefig("between_chart_weighted_25p.png", dpi=300, bbox_inches="tight")
+    plt.show()
+    plt.close(ax_25p.figure)
+
+    return
+
 def within_bar_chart(participant_avg, ttest_p_values, participant_name):
     """within_bar_charts takes in two 2D matrices: participant_avg, which includes the avg angles 
        (cols) for each condition (rows), and ttest_p_values, which includes the corresponding 

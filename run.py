@@ -3,7 +3,7 @@ from stats_funcs import *
 
 # subject_path = "Data\OpenCapData_2b13ffb5-df7e-4873-a2fc-4d2ad88bfc8e"
 # squat_conditions = ["unweighted.mot", "weighted_10p.mot", "weighted_25p.mot"]
-
+ 
 # all_stats = {}
 # for condition in squat_conditions:
 #     all_stats[condition] = extract_participant_data(subject_path, condition)
@@ -27,6 +27,7 @@ participants = {'A':'Data\OpenCapData_ce734903-11c7-42e5-883b-1896e7a884bc',
 # extract each participant matrix into the participants dictionary
 for name, participant in participants.items():
     participants[name] = extract_des_angles(participant)
+
 
 # BETWEEN TESTING
 
@@ -54,18 +55,19 @@ avg_untrained_matrix = avg_angles(untrained_matrix)
 avg_trained_matrix = avg_angles(trained_matrix)
 
 #plot!
-between_bar_charts(avg_untrained_matrix, avg_trained_matrix,between_pvals)
+between_bar_charts2(avg_untrained_matrix, avg_trained_matrix, between_pvals)
 
 
 # WITHIN TESTING 
 
 #anova matrices for each participant in new dictionary (anova_pvals)
-anova_pvals = {name: within_ANOVA(matrix) for name, matrix in participants.items()}
+# anova_pvals = {name: within_ANOVA(matrix) for name, matrix in participants.items()}
+#print(anova_pvals)
 
 # get ttest p-vals (w/ Bonferroni correction) and put in a new dictionary, within_pvals
-for key in anova_pvals.keys():
-    within_pvals = {name: within_t_testing(participants[key],anova_pvals[key])}
+#for key in anova_pvals.keys():
+    #within_pvals = {name: within_t_testing(participants[key],anova_pvals[key])}
 
 # plot!
-for key in within_pvals.keys():
-    within_bar_chart(p_avg[key],within_pvals[key],key)
+#for key in within_pvals.keys():
+    #within_bar_chart(p_avg[key],within_pvals[key],key)
