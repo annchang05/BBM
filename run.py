@@ -28,31 +28,32 @@ participants = {'A':'Data\OpenCapData_ce734903-11c7-42e5-883b-1896e7a884bc',
 for name, participant in participants.items():
     participants[name] = extract_des_angles(participant)
 
-
+#print(participants) <--- this extracts both participants into a dictionary
 # BETWEEN TESTING
 
 #average matrices for each participant in new dictionary (p_avg)
 p_avg = {name: avg_angles(matrix) for name, matrix in participants.items()}
+#print(p_avg) <--- has both m & n in a dictionary
 
-#find untrained averages 
-untrained = ['E', 'F','G','L','M']
-untrained_matrix = untrained_avgs(p_avg[untrained[0]], p_avg[untrained[1]], 
-                                  p_avg[untrained[2]], p_avg[untrained[3]], p_avg[untrained[4]])
+# #find untrained averages 
+# untrained = ['E', 'F','G','L','M']
+# untrained_matrix = untrained_avgs(p_avg[untrained[0]], p_avg[untrained[1]], 
+#                                   p_avg[untrained[2]], p_avg[untrained[3]], p_avg[untrained[4]])
 
-#find trained averages
-trained = ['A', 'B', 'C', 'D','H','I','J','K','N']
-trained_matrix = trained_avgs(p_avg[trained[0]], p_avg[trained[1]], 
-                                  p_avg[trained[2]], p_avg[trained[3]], p_avg[trained[4]],
-                                  p_avg[trained[5]], p_avg[trained[6]], 
-                                  p_avg[trained[7]], p_avg[trained[8]])
+# #find trained averages
+# trained = ['A', 'B', 'C', 'D','H','I','J','K','N']
+# trained_matrix = trained_avgs(p_avg[trained[0]], p_avg[trained[1]], 
+#                                   p_avg[trained[2]], p_avg[trained[3]], p_avg[trained[4]],
+#                                   p_avg[trained[5]], p_avg[trained[6]], 
+#                                   p_avg[trained[7]], p_avg[trained[8]])
 
-#find p-values
-between_pvals = between_t_testing(untrained_matrix, trained_matrix)
-print(between_pvals)
+# #find p-values
+# between_pvals = between_t_testing(untrained_matrix, trained_matrix)
+# print(between_pvals)
 
 # find average of trained and untrained matrices
-avg_untrained_matrix = avg_angles(untrained_matrix)
-avg_trained_matrix = avg_angles(trained_matrix)
+#avg_untrained_matrix = avg_angles(untrained_matrix)
+#avg_trained_matrix = avg_angles(trained_matrix)
 
 #plot!
 between_bar_charts2(avg_untrained_matrix, avg_trained_matrix, between_pvals)
@@ -61,12 +62,68 @@ between_bar_charts2(avg_untrained_matrix, avg_trained_matrix, between_pvals)
 # WITHIN TESTING 
 
 #anova matrices for each participant in new dictionary (anova_pvals)
-# anova_pvals = {name: within_ANOVA(matrix) for name, matrix in participants.items()}
-#print(anova_pvals)
+anova_pvals = {name: within_ANOVA(matrix) for name, matrix in participants.items()}
+#print(anova_pvals) this prints both M and N in the dictionary 
 
 # get ttest p-vals (w/ Bonferroni correction) and put in a new dictionary, within_pvals
-#for key in anova_pvals.keys():
-    #within_pvals = {name: within_t_testing(participants[key],anova_pvals[key])}
+within_pvals = {name: within_t_testing(participants[name],anova_pvals[name]) for name in anova_pvals.keys()}
+
+#print(within_pvals)
+
+# hip flexion (right)
+averages_matrix_hfr = []
+letters_hfr = []
+for key in anova_pvals.keys():
+    vector = MEM_vector(p_avg[key], within_pvals[key], 0)
+    if (vector[0] != 300):
+        averages_matrix_hfr.append(vector)
+        letters_hfr.append(key)
+
+# hip flexion (left)
+averages_matrix_hfl = []
+letters_hfl = []
+for key in anova_pvals.keys():
+    vector = MEM_vector(p_avg[key], within_pvals[key], 1)
+    if (vector[0] != 300):
+        averages_matrix_hfl.append(vector)
+        letters_hfl.append(key)
+
+# hip adduction (right)
+averages_matrix_har = []
+letters_har = []
+for key in anova_pvals.keys():
+    vector = MEM_vector(p_avg[key], within_pvals[key], 2)
+    if (vector[0] != 300):
+        averages_matrix_har.append(vector)
+        letters_har.append(key)
+
+# hip adduction (left)
+averages_matrix_hal = []
+letters_hal = []
+for key in anova_pvals.keys():
+    vector = MEM_vector(p_avg[key], within_pvals[key], 3)
+    if (vector[0] != 300):
+        averages_matrix_hal.append(vector)
+        letters_hal.append(key)
+
+# trunk extension
+averages_matrix_te = []
+letters_te = []
+for key in anova_pvals.keys():
+    vector = MEM_vector(p_avg[key], within_pvals[key], 8)
+    if (vector[0] != 300):
+        averages_matrix_te.append(vector)
+        letters_te.append(key)
+
+# print(averages_matrix_hfr)
+# print(letters_hfr)
+
+# run mem_chart for all of the angles that we need
+MEM_chart(averages_matrix_hfr, letters_hfr,'Hip Flexion (r)')  
+MEM_chart(averages_matrix_hfl, letters_hfl,'Hip Flexion (l)') 
+MEM_chart(averages_matrix_har, letters_har,'Hip Adduction (r)') 
+MEM_chart(averages_matrix_hal, letters_hal,'Hip Adduction (l)') 
+MEM_chart(averages_matrix_te, letters_te,'Trunk Extension') 
 
 # plot!
 #for key in within_pvals.keys():
