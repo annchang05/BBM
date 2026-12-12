@@ -3,7 +3,7 @@ from stats_funcs import *
 
 # subject_path = "Data\OpenCapData_2b13ffb5-df7e-4873-a2fc-4d2ad88bfc8e"
 # squat_conditions = ["unweighted.mot", "weighted_10p.mot", "weighted_25p.mot"]
-
+ 
 # all_stats = {}
 # for condition in squat_conditions:
 #     all_stats[condition] = extract_participant_data(subject_path, condition)
@@ -56,7 +56,7 @@ p_avg = {name: avg_angles(matrix) for name, matrix in participants.items()}
 #avg_trained_matrix = avg_angles(trained_matrix)
 
 #plot!
-#between_bar_charts(avg_untrained_matrix, avg_trained_matrix,between_pvals)
+between_bar_charts2(avg_untrained_matrix, avg_trained_matrix, between_pvals)
 
 
 # WITHIN TESTING 
@@ -126,5 +126,5 @@ MEM_chart(averages_matrix_hal, letters_hal,'Hip Adduction (l)')
 MEM_chart(averages_matrix_te, letters_te,'Trunk Extension') 
 
 # plot!
-for key in within_pvals.keys():
-    within_bar_chart(p_avg[key],within_pvals[key],key)
+#for key in within_pvals.keys():
+    #within_bar_chart(p_avg[key],within_pvals[key],key)
