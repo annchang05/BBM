@@ -465,11 +465,87 @@ def within_bar_chart(participant_avg, ttest_p_values, participant_name):
     ax.annotate('* p < 0.05,  ** p < 0.01,  *** p < 0.001',
             xy=(0.5, -0.18), xycoords='axes fraction',
             ha='center', va='top', fontsize=9, style='italic')
-
+    
+    print(participant_name)
     plt.tight_layout()
     print(f"Saving: within_bar_chart_{participant_name}.png")
     ax.figure.savefig(f"within_bar_chart_{participant_name}.png", dpi=300, bbox_inches="tight")
-    plt.show()
-    plt.close(ax.figure) # frees memory when looping through many charts
+    #plt.show()
+    #plt.close(ax.figure) # frees memory when looping through many charts
 
     return
+
+# write a function that takes in p-values, averages from all participants, and a row number
+# that corresponds to the angle that we want. 
+# If hip flextion, hip adduction, or trunk extension (right/left) is significant, then we want to 
+# to add it to a matrix (condition as a column and participant as a row) 
+# need to keep track of which participant is in which row. 
+def MEM_vector(participant_avg, ttest_p_values, angle_number):
+    """MEM_vector returns vector of averages if the p-value is significant for one angle"""
+    averages = participant_avg[:,angle_number]  # pull averages for one angle
+    p_values = ttest_p_values[angle_number] # pull associated p-values for one angle
+
+    # count the number of p-values that are significant 
+    count = 0 
+    for p_val in p_values:
+        if p_val < 0.05:
+            count = count + 1 
+    if count == 0:      #if the count = 0, then we want an empty vector
+        averages = [300,300,300]
+    
+    return averages 
+
+def MEM_chart(participants_1angle_matrix, participant_letters, angle_name):
+    """MEM_chart takes in the matrix participants_1angle_matrix, which includes the average
+       angle max/min values, where each participant is a row and each weight condition is a
+       column. It also takes in participant_letters, which is a vector of the letters 
+       associated with the participants included in the matrix. This function creates a 
+       mixed effects model for the specified angle.
+    """
+
+    conditions = ["Unweighted", "Weighted 10%", "Weighted 25%"] # 3 columns
+
+    # markers = {'o', '*', '^', 'v', 's', 'D'}
+    participant_colors = {
+        'A': "#e63946",  
+        'B': "#d36e2f",  
+        'C': "#e2bd37",  
+        'D': "#59d627",  
+        'E': "#23aabe",  
+        'F': "#7b18e6",  
+        'G': "#d839e6",  
+        'H': "#770505",  
+        'I': "#a2600b",  
+        'J': "#8a7716",  
+        'K': "#033B03",  
+        'L': "#0b1f8f",  
+        'M': "#7C5DA7",  
+        'N': "#4d0457"   
+        }
+
+    participant_df = dict(zip(participant_letters, participants_1angle_matrix))
+    
+    significant_colors = {name: participant_colors[name] for name in participant_letters}
+
+    # plot
+    fig, ax = plt.subplots(figsize=(6, 4))
+
+    for pid, values in participant_df.items():
+        color = significant_colors[pid]
+        ax.plot(
+            conditions,
+            values,
+            color = color,
+            marker='o',
+            markersize=9,
+            linewidth=2,
+            label=pid
+        )
+
+    ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1))
+    plt.title(f'Within Participant Comparison for {angle_name}')
+    plt.ylabel('Average Angle Maximum [Degrees]')
+    plt.tight_layout()
+    ax.figure.savefig(f"mem_chart_{angle_name}.png", dpi=300, bbox_inches="tight")
+
+    return    
