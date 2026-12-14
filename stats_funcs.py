@@ -289,11 +289,10 @@ def between_bar_charts(avg_untrained_matrix, avg_trained_matrix, p_values):
 
     return
 
-def between_bar_charts2(avg_untrained_matrix, avg_trained_matrix, p_values):
-    """between_bar_charts takes in three 2D matrices: avg_untrained_matrix and avg_trained_matrix,
-       which include the avg angles (cols) for each condition (rows), as well as p_values, which
-       includes the corresponding p-values for the t-tests between these matrices. This function 
-       creates three bar charts (one for each weight condition) comparing any signficant angles 
+def between_bar_charts2(avg_untrained_matrix, avg_trained_matrix, std_untrained_matrix, std_trained_matrix, p_values):
+    """between_bar_charts takes in four 2D matrices: avg_untrained_matrix and avg_trained_matrix,
+       which include the avg angles (cols) for each condition (rows), as well as std_untrained_matrix and std_trained_matrix,
+       which include the standard deviations for each condition. This function creates three bar charts (one for each weight condition) comparing any signficant angles 
        for the trained & untrained participants.
     """
     #determine size 
@@ -311,18 +310,31 @@ def between_bar_charts2(avg_untrained_matrix, avg_trained_matrix, p_values):
     trained_uw = avg_trained_matrix[0]
     trained_10p = avg_trained_matrix[1]
     trained_25p = avg_trained_matrix[2]
+
+    untrained_uw_std = std_untrained_matrix[0]
+    untrained_10p_std = std_untrained_matrix[1]
+    untrained_25p_std = std_untrained_matrix[2]
+    trained_uw_std = std_trained_matrix[0]
+    trained_10p_std = std_trained_matrix[1]
+    trained_25p_std = std_trained_matrix[2]
     
     #make bar chart for unweighted condition
     df_uw = pd.DataFrame({
             'Untrained': untrained_uw,
             'Trained': trained_uw
             }, index=angles)
+    std_uw = pd.DataFrame({
+                'Untrained': untrained_uw_std,
+                'Trained': trained_uw_std
+                }, index=angles)
     #groups columns side-by-side per index row
-    ax_uw = df_uw.plot(kind='bar', width=0.8, rot=0)
+    #ax_uw = df_uw.plot(kind='bar', width=0.8, rot=0)
+    ax_uw = df_uw.plot(kind='bar', yerr=std_uw, capsize=4, width=0.8, rot=0)
+    ax_uw.tick_params(axis='x', labelsize=6)
     ax_uw.set_ylabel('Angle (degrees)')
     ax_uw.set_title('Trained vs. Untrained Angles for Unweighted Condition')
     ax_uw.margins(y=0.15)
-
+    
     plt.tight_layout()
     print(f"Saving: between_chart_unweighted.png")
     ax_uw.figure.savefig("between_chart_unweighted.png", dpi=300, bbox_inches="tight")
@@ -334,8 +346,14 @@ def between_bar_charts2(avg_untrained_matrix, avg_trained_matrix, p_values):
                 'Untrained': untrained_10p,
                 'Trained': trained_10p
                 }, index=angles)
+    std_10p = pd.DataFrame({
+                    'Untrained': untrained_10p_std,
+                    'Trained': trained_10p_std
+                    }, index=angles)
     #groups columns side-by-side per index row
-    ax_10p = df_10p.plot(kind='bar', width=0.8, rot=0)
+    #ax_10p = df_10p.plot(kind='bar', width=0.8, rot=0)
+    ax_10p = df_10p.plot(kind='bar', yerr=std_10p, capsize=4, width=0.8, rot=0)
+    ax_10p.tick_params(axis='x', labelsize=6)
     ax_10p.set_ylabel('Angle (degrees)')
     ax_10p.set_title('Trained vs. Untrained Angles for 10% Loading Condition')
     ax_10p.margins(y=0.15)
@@ -351,8 +369,14 @@ def between_bar_charts2(avg_untrained_matrix, avg_trained_matrix, p_values):
                 'Untrained': untrained_25p,
                 'Trained': trained_25p
                 }, index=angles)
+    std_25p = pd.DataFrame({
+                    'Untrained': untrained_25p_std,
+                    'Trained': trained_25p_std
+                    }, index=angles)
     #groups columns side-by-side per index row
-    ax_25p = df_25p.plot(kind='bar', width=0.8, rot=0)
+    #ax_25p = df_25p.plot(kind='bar', width=0.8, rot=0)
+    ax_25p = df_25p.plot(kind='bar', yerr=std_25p, capsize=4, width=0.8, rot=0)
+    ax_25p.tick_params(axis='x', labelsize=6)
     ax_25p.set_ylabel('Angle (degrees)')
     ax_25p.set_title('Trained vs. Untrained Angles for 25% Loading Condition')
     ax_25p.margins(y=0.15)
